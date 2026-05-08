@@ -1,0 +1,15 @@
+{
+  "reporter": "mocha-multi-reporters",
+  "reporter-option": [
+    "configFile=.mocha-reporters.json"
+  ],
+  "require": [
+    "source-map-support/register"
+  ],
+  "spec": [
+    "./test/**/*.test.js"
+  ],
+  "timeout": "60000",
+  "ui": "bdd",
+  "sort": true
+}

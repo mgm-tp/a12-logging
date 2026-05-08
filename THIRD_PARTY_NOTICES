@@ -1,0 +1,148 @@
+THIRD_PARTY_NOTICES
+
+Component: A12 Utils
+Generated: 2026-03-09 for mgm A12 Platform 2025.06-ext5
+
+The mgm A12 Platform is developed by mgm technology partners GmbH.
+
+https://www.mgm-tp.com.
+
+This file lists third-party software components included in this
+distribution of the mgm A12 Platform and the licenses that apply
+to them.
+
+Component Overview
+-------------------
+
+The following third-party components are included in this distribution:
+
+
+- asciidoctor 3.0.4, licensed under MIT
+	Copyright (c) 2019 Dan Allen, Guillaume Grossetie, Anthonny Querouil and the Asciidoctor Project
+	Source: https://github.com/asciidoctor/asciidoctor.js
+- asciidoctor-highlight.js 0.4.0, licensed under MIT
+	Copyright 2018-2020 Jakub Jirutka <jakub@jirutka.cz>
+	Source: https://github.com/jirutka/asciidoctor-highlight.js/
+- bintrees 1.0.2, licensed under MIT
+	Copyright (c) 2011 by Vadim Graboys
+	Source: https://github.com/vadimg/js_bintrees
+- c8 10.1.3, licensed under ISC
+	Copyright (c) 2017, Contributors
+	Source: https://github.com/bcoe/c8
+- chai 5.2.0, licensed under MIT
+	Copyright (c) 2017 Chai.js Assertion
+	Source: https://github.com/chaijs/chai
+- @com.mgmtp.a12.devtools/codemod 2.0.0, licensed under EUPL v1.2
+	Copyright (C) 2012-2026 mgm technology partners GmbH
+	Source: https://github.com/mgm-tp
+- @com.mgmtp.a12.devtools/eslint-config 2.0.2, licensed under EUPL v1.2
+	Copyright (C) 2012-2026 mgm technology partners GmbH
+	Source: https://github.com/mgm-tp
+- @com.mgmtp.a12.devtools/prettier-config 1.0.1, licensed under EUPL v1.2
+	Copyright (C) 2012-2026 mgm technology partners GmbH
+	Source: https://github.com/mgm-tp
+- @com.mgmtp.a12.devtools/tsconfig 1.0.0, licensed under EUPL v1.2
+	Copyright (C) 2012-2026 mgm technology partners GmbH
+	Source: https://github.com/mgm-tp
+- cspell 9.6.4, licensed under MIT
+	Copyright (c) 2017 Jason Dent
+	Source: https://github.com/streetsidesoftware/cspell
+- eslint 9.39.2, licensed under MIT
+	Copyright OpenJS Foundation and other contributors, <www.openjsf.org>
+	Source: https://github.com/eslint/eslint
+- @eslint/config-inspector 1.4.2, licensed under Apache-2.0
+	Copyright OpenJS Foundation and other contributors, <www.openjsf.org>
+	Source: https://github.com/eslint/config-inspector
+- eslint-plugin-notice 1.0.0, licensed under MIT
+	Copyright (c) 2017 Nick Deis
+	Source: https://github.com/nickdeis/eslint-plugin-notice
+- eslint-plugin-workspaces 0.11.1, licensed under MIT
+	Copyright (c) 2019 Joshua Jacobowitz
+	Source: https://github.com/joshuajaco/eslint-plugin-workspaces
+- glob 11.0.3, licensed under ISC
+	Copyright (c) 2009-2023 Isaac Z. Schlueter and Contributors
+	Source: https://github.com/isaacs/node-glob
+- graphlib-dot 0.6.4, licensed under MIT
+	Copyright (c) 2012-2013 Chris Pettitt
+	Source: https://github.com/dagrejs/graphlib-dot
+- highlight.js 11.11.1, licensed under BSD-3-Clause
+	Copyright (c) 2006, Ivan Sagalaev.
+	Source: https://github.com/highlightjs/highlight.js
+- @microsoft/api-extractor 7.56.3, licensed under MIT
+	Copyright (c) Microsoft Corporation. All rights reserved
+	Source: https://github.com/microsoft/rushstack/tree/main/apps/api-extractor
+- mocha 11.7.5, licensed under MIT
+	Copyright (c) 2011-2024 OpenJS Foundation and contributors, https://openjsf.org
+	Source: https://github.com/mochajs/mocha
+- mocha-multi-reporters 1.5.1, licensed under MIT
+	Copyright (c) 2015 Stanley Ng and Copyright (c) 2019 Yousaf Nabi
+	Source: https://github.com/stanleyhlng/mocha-multi-reporters
+- mochawesome 7.1.4, licensed under MIT
+	Copyright (c) 2015-2017 Adam Gruber
+	Source: https://github.com/adamgruber/mochawesome
+- prettier 3.8.1, licensed under MIT
+	Copyright © James Long and contributors
+	Source: https://github.com/prettier/prettier
+- source-map-support 0.5.21, licensed under MIT
+	Copyright (c) 2014 Evan Wallace
+	Source: https://github.com/evanw/node-source-map-support
+- ts-morph 27.0.2, licensed under MIT
+	Copyright (c) 2017 David Sherret
+	Source: https://github.com/dsherret/ts-morph
+- typedoc 0.28.15, licensed under Apache-2.0
+	Copyright (c) 2020 Oliver Nightingale
+	Source: https://github.com/TypeStrong/TypeDoc
+- @types/bintrees 1.0.6, licensed under MIT
+	Copyright (c) Microsoft Corporation
+	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
+- @types/chai 5.2.1, licensed under MIT
+	Copyright (c) Microsoft Corporation
+	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
+- typescript 5.8.3, licensed under Apache-2.0
+	Copyright (c) Microsoft Corporation
+	Source: https://github.com/microsoft/TypeScript
+- typescript 5.9.3, licensed under Apache-2.0
+	Copyright (c) Microsoft Corporation
+	Source: https://github.com/microsoft/TypeScript
+- typescript-eslint 8.54.0, licensed under MIT
+	Copyright (c) 2019 typescript-eslint and other contributors
+	Source: https://github.com/typescript-eslint/typescript-eslint
+- @types/glob 8.1.0, licensed under MIT
+	Copyright (c) Microsoft Corporation
+	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
+- @types/graphlib-dot 0.6.4, licensed under MIT
+	Copyright (c) Microsoft Corporation
+	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
+- @types/minimatch 5.1.2, licensed under MIT
+	Copyright (c) Microsoft Corporation
+	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
+- @types/mocha 10.0.10, licensed under MIT
+	Copyrights are respective of each contributor listed at the beginning of each definition file.
+	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
+- @types/node 22.18.12, licensed under MIT
+	Copyright Node.js contributors and (c) Microsoft Corporation
+	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
+- @types/node 24.10.4, licensed under MIT
+	Copyright Node.js contributors and (c) Microsoft Corporation
+	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
+
+
+License Texts
+-------------
+
+Complete license texts for all included third-party components can
+be found in the licenses/ directory, attributions in file NOTICES.
+
+
+General Notice
+--------------
+
+The mgm A12 Platform is dual-licensed under the EUPL-1.2 or a
+commercial license. Third-party components remain under their
+respective licenses. For details, see the file LICENSE.
+
+“mgm A12” is a registered trademark of mgm technology partners GmbH
+(EU/DE). All other trademarks are the property of their respective
+owners.
+
+End of THIRD_PARTY_NOTICES

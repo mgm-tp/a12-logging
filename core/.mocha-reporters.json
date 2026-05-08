@@ -1,0 +1,10 @@
+{
+  "reporterEnabled": "xunit, mochawesome",
+  "xunitReporterOptions": {
+    "output": "./target/TEST-com.mgmtp.a12-utils-logging.xml"
+  },
+  "mochawesomeReporterOptions": {
+    "reportDir": "./target/mochawesome",
+    "reportFilename": "index.html"
+  }
+}

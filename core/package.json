@@ -1,0 +1,42 @@
+{
+  "name": "@com.mgmtp.a12.utils/utils-logging",
+  "version": "6.3.0-SNAPSHOT",
+  "description": "Flexible JavaScript logging solution",
+  "type": "module",
+  "sideEffects": false,
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": [
+    "src",
+    "!src/test",
+    "lib",
+    "{index,api}.{js,js.map,d.ts,d.ts.map}",
+    "cyclonedx.json",
+    "NOTICE",
+    "THIRD_PARTY_NOTICES",
+    "licenses"
+  ],
+  "scripts": {
+    "clean": "rimraf --glob ./lib ./target ./test api.* index.*",
+    "test": "c8 mocha",
+    "build": "tsc"
+  },
+  "author": "mgm technology partners",
+  "license": "(EUPL-1.2 OR LicenseRef-commercial)",
+  "devDependencies": {
+    "@com.mgmtp.a12.devtools/tsconfig": "catalog:a12",
+    "@types/chai": "catalog:",
+    "@types/mocha": "catalog:",
+    "@types/node": "catalog:",
+    "@types/sinon": "catalog:",
+    "c8": "catalog:",
+    "chai": "catalog:",
+    "mocha-multi-reporters": "catalog:",
+    "mocha": "catalog:",
+    "mochawesome": "catalog:",
+    "rimraf": "catalog:",
+    "sinon": "catalog:",
+    "source-map-support": "catalog:",
+    "typescript": "catalog:"
+  }
+}

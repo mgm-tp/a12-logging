@@ -1,0 +1,53 @@
+# Output Directories #
+/.pnpm
+/*/build
+build/
+dist
+/*/lib
+.target/
+target/
+platform-server.log
+platform-server.log.*
+services-server.log
+services-server.log.*
+form-app-server/target/
+form-app-installer/target/
+**/.asciidoctorconfig.adoc
+cyclonedx.json
+
+# Dependency directory #
+node_modules
+
+# Optional npm cache directory #
+.npm
+
+npm-debug.log.*
+npm-debug.log
+pnpm-debug.log
+pnpm-debug.log.*
+.pnpm-debug.log
+# IDE Directories / Files #
+.idea
+.metadata
+.project
+*.iml
+
+# External tool builders #
+.externalToolBuilders/
+
+# Locally stored "Eclipse launch configurations" #
+*.launch
+
+# OS Files #
+.DS_Store
+
+# Misc #
+*~
+.classpath
+.settings/
+.gradle
+.sdkmanrc
+
+# history #
+.history
+.eslintcache

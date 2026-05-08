@@ -1,0 +1,4 @@
+exports[`codemod.recipes.preferTopLevel > Rewrites import paths correctly > should migrate imports.ts correctly 1`] = `
+import { LogLevel, ConsoleLoggingStrategy, type MultiLoggingStrategy } from "@com.mgmtp.a12.utils/utils-logging";
+
+`;
