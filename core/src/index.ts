@@ -30,14 +30,9 @@
  * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
  */
 
-/**
- * Groups exports so that clients can import all stuff from "index"
- * instead of reaching deeper into the library
- */
-
-export * from "./lib/api.js";
-export { LoggerFactory } from "./lib/factory.js";
-export { Settings } from "./lib/Settings.js";
-export * from "./lib/strategy/ConsoleStrategies.js";
-export * from "./lib/strategy/MinLogLevelLoggingStrategy.js";
-export * from "./lib/strategy/MultiLoggingStrategy.js";
+export * from "./Logger.js";
+export * from "./LoggerFactory.js";
+export * from "./Settings.js";
+export * from "./strategy/ConsoleStrategies.js";
+export * from "./strategy/MinLogLevelLoggingStrategy.js";
+export * from "./strategy/MultiLoggingStrategy.js";

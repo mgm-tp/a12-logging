@@ -30,40 +30,19 @@
  * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
  */
 
-import { unlink } from "node:fs/promises";
+import type { LogLevel, LoggingStrategy } from "../Logger.js";
 
 /**
- * see https://pnpm.io/pnpmfile
- *
- * Switching branches might introduce new lint errors (e.g. due to new deprecations).
- * If eslint already ran, the cache file is not invalidated -> new errors are not visible.
- *
- * To fix this, we just remove the cache file every time the lockfile is resolved.
+ * Class that spreads a single digest call to multiple logging strategies
  */
-export const hooks = {
-	/**
-	 * @param {any} lockfile
-	 * @param {Context} context
-	 */
-	async afterAllResolved(lockfile, context) {
-		try {
-			context.log("Removing .eslintcache...");
-			await unlink(".eslintcache");
-		} finally {
-			// There is a pnpm setting for this, but it does not apply for our registry
-			for (const key in lockfile.packages) {
-				if (lockfile.packages[key].resolution?.tarball) {
-					delete lockfile.packages[key].resolution.tarball;
-				}
-			}
+export class MultiLoggingStrategy implements LoggingStrategy {
+	private strategies: LoggingStrategy[];
 
-			// eslint-disable-next-line no-unsafe-finally
-			return lockfile;
-		}
+	constructor(...strategies: LoggingStrategy[]) {
+		this.strategies = strategies;
 	}
-};
 
-/**
- * @typedef {Object} Context
- * @property {(msg: string) => void} log
- */
+	digest(namespace: string, level: LogLevel, date: Date, ...messages: unknown[]): void {
+		this.strategies.forEach(strategy => strategy.digest(namespace, level, date, ...messages));
+	}
+}

@@ -35,11 +35,12 @@ import { createCodemodCLI } from "@com.mgmtp.a12.devtools/codemod";
 
 import pkg from "../package.json" with { type: "json" };
 
+import { logLevelToStringRecipe } from "./recipes/logLevelToString.js";
 import { preferTopLevelImportsRecipe } from "./recipes/preferTopLevel.js";
 
 createCodemodCLI({
 	name: pkg.name,
+	version: pkg.version,
 	description: "Codemod tooling for assisting migrations of A12 Logging",
-	recipes: [preferTopLevelImportsRecipe],
-	version: pkg.version
+	recipes: [preferTopLevelImportsRecipe, logLevelToStringRecipe]
 });

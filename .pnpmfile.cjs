@@ -30,7 +30,44 @@
  * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
  */
 
-// eslint-disable-next-line @typescript-eslint/no-unsafe-function-type
-export function isFunction(value: unknown): value is Function {
-	return typeof value === "function";
-}
+/* eslint-disable @typescript-eslint/no-require-imports */
+const { unlink } = require("node:fs/promises");
+
+/**
+ * see https://pnpm.io/pnpmfile
+ *
+ * Switching branches might introduce new lint errors (e.g. due to new deprecations).
+ * If eslint already ran, the cache file is not invalidated -> new errors are not visible.
+ *
+ * To fix this, we just remove the cache file every time the lockfile is resolved.
+ */
+module.exports = {
+	hooks: {
+		/**
+		 * @param {any} lockfile
+		 * @param {Context} context
+		 */
+		async afterAllResolved(lockfile, context) {
+			try {
+				context.log("Removing .eslintcache...");
+				await unlink(".eslintcache");
+			} finally {
+				// There is a pnpm setting for this, but its buggy
+				// see https://github.com/pnpm/pnpm/issues/6667
+				for (const key in lockfile.packages) {
+					if (lockfile.packages[key].resolution?.tarball) {
+						delete lockfile.packages[key].resolution.tarball;
+					}
+				}
+
+				// eslint-disable-next-line no-unsafe-finally
+				return lockfile;
+			}
+		}
+	}
+};
+
+/**
+ * @typedef {Object} Context
+ * @property {(msg: string) => void} log
+ */

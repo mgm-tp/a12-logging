@@ -36,7 +36,7 @@ The package `@com.mgmtp.a12.utils/utils-logging` contains a logging framework de
 
 == How to Log
 
-To capture log messages just import/require `LoggerFactory` to obtain a logger.
+To capture log messages just import `LoggerFactory` to obtain a logger.
 
 [source,js]
 ----
@@ -53,29 +53,15 @@ myLogger.log("I", "can", "log", "something");
 
 NOTE: Logger is obtained for a certain namespace and instance is created the first time when a logger is obtained. Any subsequent call with the same namespace will return the same logger instance.
 
-=== Logger Interface
-
-[source,js]
-----
-interface Logger {
-	error(message?: any, ...optionalParams: any[]): void;
-	info(message?: any, ...optionalParams: any[]): void;
-	log(message?: any, ...optionalParams: any[]): void;
-	trace(message?: any, ...optionalParams: any[]): void;
-	warn(message?: any, ...optionalParams: any[]): void;
-}
-----
-
 === Log Levels
 
 |===
-| *TRACE* = 1 | Most detailed severity. Messages logged at that level should provide context when investigating log records with a severity of warn or error.
-| *LOG* = 2   | Messages at that level should provide diagnosis information helpful to technical staff
-| *INFO* = 3  | Messages at that level should provide information about regular events happening in the application and/or library. For error analysis, those can be taken into account to see whether normal operations took place or not in regard to the error circumstance.
-| *WARN* = 4 | Messages at that level should make aware that some irregularity is encountered. From an application level point of view an example would be the be loss of network access and thus buffering of data locally until the connection is usable again.
-| *ERROR* = 5 | Messages at that level should signal that a certain operation cannot proceed and no failover is possible.
+| *"trace"* | Most detailed severity. Messages logged at that level should provide context when investigating log records with a severity of warn or error.
+| *"log"*   | Messages at that level should provide diagnosis information helpful to technical staff
+| *"info"*  | Messages at that level should provide information about regular events happening in the application and/or library. For error analysis, those can be taken into account to see whether normal operations took place or not in regard to the error circumstance.
+| *"warn"*  | Messages at that level should make aware that some irregularity is encountered. From an application level point of view an example would be the be loss of network access and thus buffering of data locally until the connection is usable again.
+| *"error"* | Messages at that level should signal that a certain operation cannot proceed and no failover is possible.
 |===
-
 
 == How to Process Data
 
@@ -99,13 +85,13 @@ Settings.LogStrategy = new ConsoleLoggingStrategy(console, undefined, {
 
 [source,js]
 ----
-import { Settings, ConsoleLoggingStrategy } from "@com.mgmtp.a12.utils/utils-logging"
-import { LogLevel } from "@com.mgmtp.a12.utils/utils-logging/api";
+import { Settings, ConsoleLoggingStrategy } from "@com.mgmtp.a12.utils/utils-logging";
+import type { LogLevel } from "@com.mgmtp.a12.utils/utils-logging";
 const generalLogger = new ConsoleLoggingStrategy(console, undefined, {
     filterNamespace: (nameSpace: string) => nameSpace.indexOf(".internal.") === -1;
 });
 Settings.LogStrategy = {
-    digest(namespace: string, level: LogLevel, date: Date, message?: any, ...optionalParams: any[]): void {
+    digest(namespace: string, level: LogLevel, date: Date, ...messages: unknown[]): void {
         // Implement any desired behavior here
         switch(namespace)
         {
@@ -114,7 +100,7 @@ Settings.LogStrategy = {
             // Do something special, send to backend, etc.
             break;
             // ....
-            default: generalLogger.digest(namespace, level, date, message, ...optionalParams);
+            default: generalLogger.digest(namespace, level, date, ...messages);
             break;
         }
     }
@@ -126,13 +112,13 @@ Settings.LogStrategy = {
 
 [source,js]
 ----
-import { Settings, ConsoleLoggingStrategy, MultiLoggingStrategy } from "@com.mgmtp.a12.utils/utils-logging"
-import { LogLevel, LoggingStrategy } from "@com.mgmtp.a12.utils/utils-logging/api";
+import { Settings, ConsoleLoggingStrategy, MultiLoggingStrategy } from "@com.mgmtp.a12.utils/utils-logging";
+import type { LogLevel, LoggingStrategy } from "@com.mgmtp.a12.utils/utils-logging";
 
 // Config could be stored anywhere
 const config = {
-    "my.cool.namespace": LogLevel.INFO,
-    "my.other.cool.namespace": LogLevel.TRACE
+    "my.cool.namespace": "info",
+    "my.other.cool.namespace": "trace"
 };
 const strategies: LoggingStrategy[] = Object.keys(config).reduce(
     (a, configKey) => {
@@ -170,9 +156,8 @@ const isDefaultLogLevel = Settings.DefaultLogLevel === Settings.LogLevel;
 
 [source,js]
 ----
-import { Settings} from "@com.mgmtp.a12.utils/utils-logging"
-import { LogLevel } from "@com.mgmtp.a12.utils/utils-logging/api"
-const isInfoActive = Settings.isActive(LogLevel.INFO);
+import { Settings } from "@com.mgmtp.a12.utils/utils-logging";
+const isInfoActive = Settings.isActive("info");
 // Done!
 ----
 
@@ -191,6 +176,72 @@ As a more advanced use case you might want to consider to defer processing of lo
 The utils-logging package follows the general link:/docs/overall/breaking_change_management[A12 breaking change interpretation].
 
 == Migration Instructions
+
+=== 2026.06
+
+==== Breaking Changes
+
+===== Updating to ES2025
+
+The javascript output of the npm artifacts was updated from `ES2024` to `ES2025` to be able to use latest language features. When using supported browsers, there is no change necessary. If support for older browsers is required, make sure to include necessary polyfills.
+
+===== Removal of Deep Import Paths
+
+Deep import paths from `@com.mgmtp.a12.utils/utils-logging` (e.g. `@com.mgmtp.a12.utils/utils-logging/api`) have been removed.
+All exports must now be imported directly from the package root. For detailed migration instructions, see the link:/docs/2025.06/ext4/utils_logging_collections/utils-logging-documentation#_deep_import_paths_of_a12_logging_npm_package[deprecation,role=external] note.
+
+[NOTE]
+====
+The package now uses the `exports` field instead of `main`/`types`. This should be transparent for most consumers but may require configuration updates for older bundlers.
+====
+
+===== LoggerFactory Interface Renamed
+
+The `LoggerFactory` interface has been renamed to `ILoggerFactory` to distinguish it from the singleton instance.
+
+Before:
+[source,js]
+----
+import type { LoggerFactory } from "@com.mgmtp.a12.utils/utils-logging/api";
+----
+
+After:
+[source,js]
+----
+import type { ILoggerFactory } from "@com.mgmtp.a12.utils/utils-logging";
+----
+
+===== LogLevel Changed from Enum to Union Type
+
+`LogLevel` is no longer an enum with numeric values, but a union type: `"trace" | "log" | "info" | "warn" | "error"`.
+This was done to unblock users from using the link:https://www.typescriptlang.org/tsconfig/#erasableSyntaxOnly[erasableSyntaxOnly flag].
+
+Before:
+[source,js]
+----
+import { LogLevel } from "@com.mgmtp.a12.utils/utils-logging";
+
+if (level === LogLevel.INFO) { ... }
+const myLevel: LogLevel = LogLevel.WARN;
+----
+
+After:
+[source,js]
+----
+import type { LogLevel } from "@com.mgmtp.a12.utils/utils-logging";
+
+if (level === "info") { ... }
+const myLevel: LogLevel = "warn";
+----
+
+===== Logger and LoggingStrategy Interface Signatures Changed
+
+The method signatures for `Logger` and `LoggingStrategy` have been updated:
+
+* `Logger` methods changed from `(message?: any, ...optionalParams: any[])` to `(...messages: unknown[])`
+* `LoggingStrategy.digest` changed from `(namespace, level, date, message?, ...optionalParams)` to `(namespace, level, date, ...messages)`
+
+Custom implementations of these interfaces need to be updated accordingly.
 
 === 2025.06-ext4
 

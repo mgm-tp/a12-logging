@@ -31,38 +31,34 @@
  */
 
 import { readFile } from "node:fs/promises";
+import { EOL } from "node:os";
 
 import notice from "eslint-plugin-notice";
 import workspaces from "eslint-plugin-workspaces";
-import { defineConfig } from "eslint/config";
+import { defineConfig, globalIgnores } from "eslint/config";
 
 import { strict } from "@com.mgmtp.a12.devtools/eslint-config";
 
 const licenseHeaderTemplate = await readFile(`${import.meta.dirname}/license_header.txt`, "utf-8");
-const licenseHeaderWithInterpreterLine = `#!/usr/bin/env node\n${licenseHeaderTemplate}`;
+const licenseHeaderWithInterpreterLine = `#!/usr/bin/env node${EOL}${licenseHeaderTemplate}`;
 
 const ignores = [
 	"**/benchmark",
 	"**/build",
 	"**/dist",
 	"**/lib",
-	"!**/src/lib",
 	"**/doc",
 	"**/node_modules",
 	"**/resources",
 	"**/target",
-	"core/**/*.{js,d.ts}",
-	"codemod/src/testData"
+	"**/testData"
 ];
 
 export default defineConfig(
+	globalIgnores(ignores, "root/ignores"),
 	...strict,
 	{
-		name: "root/ignores",
-		ignores
-	},
-	{
-		name: "root/utils",
+		name: "root/logging",
 		languageOptions: {
 			parserOptions: {
 				projectService: true
@@ -78,11 +74,14 @@ export default defineConfig(
 			"@typescript-eslint/no-deprecated": "error",
 			"@typescript-eslint/no-unused-vars": [
 				"error",
-				// allow variable names starting with '_'
 				{
+					args: "all",
 					argsIgnorePattern: "^_",
+					caughtErrors: "all",
+					caughtErrorsIgnorePattern: "^_",
+					destructuredArrayIgnorePattern: "^_",
 					varsIgnorePattern: "^_",
-					caughtErrorsIgnorePattern: "^_"
+					ignoreRestSiblings: true
 				}
 			],
 			"@typescript-eslint/no-non-null-assertion": "off",
@@ -91,8 +90,7 @@ export default defineConfig(
 				{
 					template: licenseHeaderTemplate,
 					onNonMatchingHeader: "replace",
-					// add a bit, because some files must start with a Shebang
-					chars: licenseHeaderTemplate.length + 100
+					chars: licenseHeaderTemplate.length
 				}
 			],
 			"workspaces/no-absolute-imports": "error",
@@ -103,7 +101,7 @@ export default defineConfig(
 	},
 	{
 		name: "files-with-license-header-and-interpreter-line",
-		files: ["**/cli.ts", "scripts/runner.ts"],
+		files: ["**/cli.ts"],
 		rules: {
 			"notice/notice": [
 				"error",

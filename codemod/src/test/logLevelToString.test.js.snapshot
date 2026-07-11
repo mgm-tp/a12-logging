@@ -1,0 +1,53 @@
+exports[`codemod.recipes.logLevelToString > Converts LogLevel enum to string literals > should migrate enumUsage.ts correctly 1`] = `
+import { Settings } from "@com.mgmtp.a12.utils/utils-logging";
+// Using LogLevel enum values
+const level1 = "info";
+const level2 = "trace";
+const level3 = "log";
+const level4 = "warn";
+const level5 = "error";
+// In conditionals
+if (currentLevel === "info") {
+    console.log("info level");
+}
+// In function calls
+Settings.isActive("warn");
+// In object literals
+const config = {
+    "my.namespace": "info",
+    "other.namespace": "trace"
+};
+
+`;
+
+exports[`codemod.recipes.logLevelToString > Converts LogLevel enum to string literals > should migrate otherPackage.ts correctly 1`] = `
+import { LogLevel } from "some-other-package";
+// LogLevel from a different package should NOT be transformed
+const level1 = LogLevel.INFO;
+const level2 = LogLevel.WARN;
+if (currentLevel === LogLevel.ERROR) {
+    console.log("error level");
+}
+
+`;
+
+exports[`codemod.recipes.logLevelToString > Converts LogLevel enum to string literals > should migrate typeAndValue.ts correctly 1`] = `
+import { type LogLevel, Settings } from "@com.mgmtp.a12.utils/utils-logging";
+// LogLevel used as both value and type
+function handleLevel(level: LogLevel): void {
+    if (level === "error") {
+        console.error("Error!");
+    }
+}
+const myLevel: LogLevel = "info";
+
+`;
+
+exports[`codemod.recipes.logLevelToString > Converts LogLevel enum to string literals > should migrate typeOnly.ts correctly 1`] = `
+import type { LogLevel } from "@com.mgmtp.a12.utils/utils-logging";
+// Already type-only import, used as type annotation
+function logMessage(level: LogLevel, message: string): void {
+    console.log(level, message);
+}
+
+`;

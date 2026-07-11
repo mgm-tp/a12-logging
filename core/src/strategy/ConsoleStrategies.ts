@@ -30,17 +30,12 @@
  * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
  */
 
-import type { LoggingStrategy } from "../api.js";
-import { LogLevel } from "../api.js";
-import { isFunction } from "../util.js";
+import type { LoggingStrategy, LogLevel } from "../Logger.js";
 
 import { MinLogLevelLoggingStrategy } from "./MinLogLevelLoggingStrategy.js";
 
 /**
  * Options for the console logging strategy
- *
- * @export
- * @interface ConsoleOptions
  */
 export interface ConsoleOptions {
 	/**
@@ -49,21 +44,17 @@ export interface ConsoleOptions {
 	 *
 	 * Please note that in case the callback function invocation results in an error,
 	 * the implementation will resort to its default value, which is "true".
-	 *
-	 * @memberof ConsoleOptions
 	 */
 	outputNamespace?: boolean | ((ns: string) => boolean);
 	/**
 	 *
 	 * Pass a function, a single namespace or a list of namespaces to specify which namespaces should be omitted.
-	 *
-	 * @memberof ConsoleOptions
 	 */
 	filterNamespace?: ((ns: string, level: LogLevel) => boolean) | string | string[];
 }
 
 /**
- * Default ConsoleOptions which will be used in case none have been passed to respective
+ * Default {@link ConsoleOptions} which will be used in case none have been passed to respective
  * constructor function.
  */
 export function getDefaultConsoleOptions(): ConsoleOptions {
@@ -71,37 +62,27 @@ export function getDefaultConsoleOptions(): ConsoleOptions {
 }
 
 /**
- * LoggingStrategy that delegates to a given console instance
- *
- * @export
- * @class BaseConsoleLoggingStrategy
- * @implements {LoggingStrategy}
+ * {@link LoggingStrategy} that delegates to a given console instance
  */
 export class BaseConsoleLoggingStrategy implements LoggingStrategy {
-	constructor(
-		private console: Console,
-		private options: ConsoleOptions = getDefaultConsoleOptions()
-	) {}
+	private console: Console;
+	private options: ConsoleOptions;
+
+	constructor(console: Console, options: ConsoleOptions = getDefaultConsoleOptions()) {
+		this.console = console;
+		this.options = options;
+	}
 
 	/**
 	 * Utility method that is capable to reduce "outputNamespace" option of two option instances
 	 * to a boolean value. In the course of that it may recursively call itself.
-	 *
-	 * @private
-	 * @static
-	 * @param {string} namespace the namespace the check may be based on in case "outputNamespace"
-	 * option is a callback function
-	 * @param {ConsoleOptions} options
-	 * @param {ConsoleOptions} [fallback]
-	 * @returns {boolean}
-	 * @memberof BaseConsoleLoggingStrategy
 	 */
 	private static determineOutputNamespaceOption(
 		namespace: string,
 		options: ConsoleOptions,
 		fallback?: ConsoleOptions
 	): boolean {
-		if (isFunction(options.outputNamespace)) {
+		if (typeof options.outputNamespace === "function") {
 			try {
 				return options.outputNamespace(namespace);
 			} catch {
@@ -121,11 +102,6 @@ export class BaseConsoleLoggingStrategy implements LoggingStrategy {
 	/**
 	 * Decides based on (constructor) given console options whether the current digest
 	 * call must pass the namespace to console or not
-	 *
-	 * @protected
-	 * @param {string} namespace
-	 * @returns {boolean}
-	 * @memberof BaseConsoleLoggingStrategy
 	 */
 	protected mustOutputNamespace(namespace: string): boolean {
 		return BaseConsoleLoggingStrategy.determineOutputNamespaceOption(
@@ -138,75 +114,25 @@ export class BaseConsoleLoggingStrategy implements LoggingStrategy {
 	protected skipNamespace(namespace: string, logLevel: LogLevel): boolean {
 		if (Array.isArray(this.options.filterNamespace)) {
 			return this.options.filterNamespace.includes(namespace);
-		} else if (isFunction(this.options.filterNamespace)) {
+		} else if (typeof this.options.filterNamespace === "function") {
 			return this.options.filterNamespace(namespace, logLevel);
 		} else {
 			return namespace === this.options.filterNamespace;
 		}
 	}
 
-	digest(
-		namespace: string,
-		level: LogLevel,
-		_date: Date,
-		message?: any, // eslint-disable-line @typescript-eslint/no-explicit-any
-		...optionalParams: any[] // eslint-disable-line @typescript-eslint/no-explicit-any
-	): void {
+	digest(namespace: string, level: LogLevel, _date: Date, ...messages: unknown[]): void {
 		if (this.skipNamespace(namespace, level)) {
 			return;
 		}
 
-		// eslint-disable-next-line @typescript-eslint/no-unsafe-function-type
-		let method: Function;
-
-		switch (level) {
-			case LogLevel.TRACE:
-				method = this.console.trace;
-				break;
-
-			case LogLevel.LOG:
-				method = this.console.log;
-				break;
-
-			case LogLevel.INFO:
-				method = this.console.info;
-				break;
-
-			case LogLevel.WARN:
-				method = this.console.warn;
-				break;
-
-			case LogLevel.ERROR:
-				method = this.console.error;
-				break;
-			default:
-				return;
-		}
-
-		// Order: (Namespace), Message, (Optional Parameters)
-		const callArgs = [];
-
-		if (this.mustOutputNamespace(namespace)) {
-			callArgs.push(namespace);
-		}
-
-		callArgs.push(message);
-
-		if (optionalParams.length) {
-			callArgs.push(...optionalParams);
-		}
-
-		method.apply(this.console, callArgs);
+		const callArgs = this.mustOutputNamespace(namespace) ? [namespace, ...messages] : messages;
+		this.console[level](...callArgs);
 	}
 }
 
 /**
- * Like BaseConsoleLoggingStrategy but with additional awareness of a minimum log level.
- *
- * @export
- * @class ConsoleLoggingStrategy
- * @extends {MinLogLevelLoggingStrategy}
- * @see {BaseConsoleLoggingStrategy}
+ * Like {@link BaseConsoleLoggingStrategy} but with additional awareness of a minimum log level.
  */
 export class ConsoleLoggingStrategy extends MinLogLevelLoggingStrategy {
 	constructor(console: Console, logLevel?: LogLevel, options?: ConsoleOptions) {

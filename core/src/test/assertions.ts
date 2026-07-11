@@ -30,32 +30,17 @@
  * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
  */
 
-import type { LogLevel, LoggingStrategy } from "../api.js";
+import type { Mock } from "node:test";
 
-/**
- * Class that spreads a single digest call to multiple logging strategies
- *
- * @export
- * @class MultiLoggingStrategy
- * @implements {LoggingStrategy}
- */
-export class MultiLoggingStrategy implements LoggingStrategy {
-	private strategies: LoggingStrategy[];
+/** Helper to check if a mock was called with specific arguments */
+export function wasCalledWith<F extends (...args: never[]) => unknown>(
+	mockFn: Mock<F>,
+	...expectedArgs: Parameters<F>
+): boolean {
+	return mockFn.mock.calls.some(call => expectedArgs.every((arg, i) => call.arguments[i] === arg));
+}
 
-	constructor(...strategies: LoggingStrategy[]) {
-		this.strategies = strategies;
-	}
-
-	/* tslint:disable-next-line:@typescript-eslint/no-explicit-any */
-	digest(
-		namespace: string,
-		level: LogLevel,
-		date: Date,
-		message?: any, // eslint-disable-line @typescript-eslint/no-explicit-any
-		...optionalParams: any[] // eslint-disable-line @typescript-eslint/no-explicit-any
-	): void {
-		this.strategies.forEach(strategy =>
-			strategy.digest(namespace, level, date, message, ...optionalParams)
-		);
-	}
+/** Helper to check if a mock was not called */
+export function wasNotCalled<F extends (...args: never[]) => unknown>(mockFn: Mock<F>): boolean {
+	return mockFn.mock.calls.length === 0;
 }

@@ -30,9 +30,8 @@
  * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
  */
 
-import { LogLevel } from "../api.js";
-
-import type { LoggingStrategy } from "./api.js";
+import type { LogLevel } from "./Logger.js";
+import { LOG_LEVELS, type LoggingStrategy } from "./Logger.js";
 import { DiscardStrategy } from "./strategy/DiscardStrategy.js";
 
 interface IGlobalLogSettings {
@@ -104,7 +103,7 @@ class SettingsRegistry implements ISettingsRegistry {
 	}
 
 	public get DefaultLogLevel(): LogLevel {
-		return LogLevel.WARN;
+		return "warn";
 	}
 
 	public get LogLevel(): LogLevel {
@@ -120,12 +119,8 @@ class SettingsRegistry implements ISettingsRegistry {
 	}
 
 	public isActive(level: LogLevel): boolean {
-		if (typeof level !== "number" || !isFinite(level)) {
-			return false;
-		}
-		return this.LogLevel <= level;
+		return LOG_LEVELS.indexOf(level) >= LOG_LEVELS.indexOf(this.LogLevel);
 	}
 }
 
 export const Settings: ISettingsRegistry = new SettingsRegistry();
-export default Settings;

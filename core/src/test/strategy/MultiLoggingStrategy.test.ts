@@ -30,47 +30,43 @@
  * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
  */
 
-import { Settings } from "../Settings.js";
-import type { LogLevel, LoggingStrategy } from "../api.js";
+import { describe, it, mock } from "node:test";
+import { deepStrictEqual } from "node:assert/strict";
 
-/**
- * Delegates to a given LoggingStrategy if configured LogLevel allows to do so
- *
- * Default log level will be LOG
- *
- * @export
- * @class MinLogLevelLoggingStrategy
- * @implements {LoggingStrategy}
- */
-export class MinLogLevelLoggingStrategy implements LoggingStrategy {
-	constructor(
-		private delegate: LoggingStrategy,
-		private _logLevel?: LogLevel
-	) {}
+import type { LogLevel } from "../../Logger.js";
+import { MultiLoggingStrategy } from "../../strategy/MultiLoggingStrategy.js";
 
-	digest(
-		namespace: string,
-		level: LogLevel,
-		date: Date,
-		message?: any, // eslint-disable-line @typescript-eslint/no-explicit-any
-		...optionalParams: any[] // eslint-disable-line @typescript-eslint/no-explicit-any
-	): void {
-		if (this.logLevel > level) {
-			return;
-		}
+describe("MultiLoggingStrategy", () => {
+	it(`spreads digest call to given strategies`, () => {
+		const firstStrategy = {
+			digest: mock.fn()
+		};
+		const secondStrategy = {
+			digest: mock.fn()
+		};
 
-		this.delegate.digest(namespace, level, date, message, ...optionalParams);
-	}
+		const strategy = new MultiLoggingStrategy(firstStrategy, secondStrategy);
 
-	public set logLevel(logLevel: LogLevel) {
-		this._logLevel = logLevel;
-	}
+		const namespace = "ns";
+		const logLevel = "warn" satisfies LogLevel;
+		const message = "Hello World";
+		const message2 = "and the outer space";
+		const date = new Date();
+		strategy.digest(namespace, logLevel, date, message, message2);
 
-	public get logLevel(): LogLevel {
-		if (this._logLevel === undefined) {
-			return Settings.LogLevel;
-		} else {
-			return this._logLevel;
-		}
-	}
-}
+		deepStrictEqual(firstStrategy.digest.mock.calls.at(0)?.arguments, [
+			namespace,
+			logLevel,
+			date,
+			message,
+			message2
+		]);
+		deepStrictEqual(secondStrategy.digest.mock.calls.at(0)?.arguments, [
+			namespace,
+			logLevel,
+			date,
+			message,
+			message2
+		]);
+	});
+});

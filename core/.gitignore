@@ -1,8 +1,5 @@
-/lib/
-/api.*
-/index.*
-LINT-com.mgmtp.a12-logging.xml
-test/
+lib
+node_modules
 LICENSE
 NOTICE
 THIRD_PARTY_NOTICES

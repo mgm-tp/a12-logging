@@ -30,5 +30,40 @@
  * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
  */
 
-// Allows imports with shorter path
-export * from "./lib/api.js";
+import { LOG_LEVELS, type LogLevel, type LoggingStrategy } from "../Logger.js";
+import { Settings } from "../Settings.js";
+
+/**
+ * Delegates to a given {@link LoggingStrategy} if configured {@link LogLevel} allows to do so
+ *
+ * Default log level will be "log"
+ */
+export class MinLogLevelLoggingStrategy implements LoggingStrategy {
+	private delegate: LoggingStrategy;
+	private _logLevel?: LogLevel;
+
+	constructor(delegate: LoggingStrategy, logLevel?: LogLevel) {
+		this.delegate = delegate;
+		this._logLevel = logLevel;
+	}
+
+	digest(namespace: string, level: LogLevel, date: Date, ...messages: unknown[]): void {
+		if (LOG_LEVELS.indexOf(level) < LOG_LEVELS.indexOf(this.logLevel)) {
+			return;
+		}
+
+		this.delegate.digest(namespace, level, date, ...messages);
+	}
+
+	public set logLevel(logLevel: LogLevel) {
+		this._logLevel = logLevel;
+	}
+
+	public get logLevel(): LogLevel {
+		if (this._logLevel === undefined) {
+			return Settings.LogLevel;
+		} else {
+			return this._logLevel;
+		}
+	}
+}

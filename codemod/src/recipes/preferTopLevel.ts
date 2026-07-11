@@ -39,7 +39,34 @@ import {
 const packageName = "@com.mgmtp.a12.utils/utils-logging";
 
 const migrationConfig: ImportMigrationConfiguration = {
-	pathMigrations: [{ from: `${packageName}/**`, to: packageName }]
+	pathMigrations: [{ from: `${packageName}/**`, to: packageName }],
+	// this type is exported twice (named and default)
+	entityMigrations: [
+		{
+			from: {
+				packageName,
+				subPath: "lib/Settings", // cjs
+				defaultImport: true
+			},
+			to: {
+				packageName,
+				subPath: "",
+				entity: "Settings"
+			}
+		},
+		{
+			from: {
+				packageName,
+				subPath: "lib/Settings.js", // esm
+				defaultImport: true
+			},
+			to: {
+				packageName,
+				subPath: "",
+				entity: "Settings"
+			}
+		}
+	]
 };
 
 export const preferTopLevelImportsRecipe: Recipe = {

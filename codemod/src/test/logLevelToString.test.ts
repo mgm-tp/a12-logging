@@ -30,10 +30,15 @@
  * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
  */
 
-import type { LoggingStrategy } from "../api.js";
+import { join } from "node:path";
+import { describe } from "node:test";
 
-export const DiscardStrategy: LoggingStrategy = {
-	digest(): void {
-		/* ignore */
-	}
-};
+import { logLevelToStringRecipe } from "../recipes/logLevelToString.js";
+
+import { testRecipe } from "./testReceipe.js";
+
+describe("codemod.recipes.logLevelToString", () => {
+	describe("Converts LogLevel enum to string literals", () => {
+		testRecipe(logLevelToStringRecipe, join("logLevelToString", "tsconfig.json"));
+	});
+});

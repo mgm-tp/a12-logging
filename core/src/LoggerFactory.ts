@@ -30,68 +30,35 @@
  * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
  */
 
-import Settings from "./Settings.js";
-import type { LoggerFactory as ILoggerFactory, Logger } from "./api.js";
-import { LogLevel } from "./api.js";
+import type { ILoggerFactory, Logger } from "./Logger.js";
+import { Settings } from "./Settings.js";
 
 /**
- * {Logger} implementation that reduces all logger defined methods to a given
- * {LoggingStrategy}.
- *
- * @private
- * @class StrategyDelegateLogger
- * @implements {Logger}
+ * {@link Logger} implementation that reduces all logger defined methods to a given
+ * {@link Settings.LogStrategy}.
  */
 class StrategyDelegateLogger implements Logger {
-	constructor(private namespace: string) {}
+	private namespace: string;
 
-	/* eslint-disable @typescript-eslint/no-explicit-any */
-	error(message?: any, ...optionalParams: any[]): void {
-		Settings.LogStrategy.digest(
-			this.namespace,
-			LogLevel.ERROR,
-			new Date(),
-			message,
-			...optionalParams
-		);
+	constructor(namespace: string) {
+		this.namespace = namespace;
 	}
-	info(message?: any, ...optionalParams: any[]): void {
-		Settings.LogStrategy.digest(
-			this.namespace,
-			LogLevel.INFO,
-			new Date(),
-			message,
-			...optionalParams
-		);
+
+	error(...messages: unknown[]): void {
+		Settings.LogStrategy.digest(this.namespace, "error", new Date(), ...messages);
 	}
-	log(message?: any, ...optionalParams: any[]): void {
-		Settings.LogStrategy.digest(
-			this.namespace,
-			LogLevel.LOG,
-			new Date(),
-			message,
-			...optionalParams
-		);
+	info(...messages: unknown[]): void {
+		Settings.LogStrategy.digest(this.namespace, "info", new Date(), ...messages);
 	}
-	trace(message?: any, ...optionalParams: any[]): void {
-		Settings.LogStrategy.digest(
-			this.namespace,
-			LogLevel.TRACE,
-			new Date(),
-			message,
-			...optionalParams
-		);
+	log(...messages: unknown[]): void {
+		Settings.LogStrategy.digest(this.namespace, "log", new Date(), ...messages);
 	}
-	warn(message?: any, ...optionalParams: any[]): void {
-		Settings.LogStrategy.digest(
-			this.namespace,
-			LogLevel.WARN,
-			new Date(),
-			message,
-			...optionalParams
-		);
+	trace(...messages: unknown[]): void {
+		Settings.LogStrategy.digest(this.namespace, "trace", new Date(), ...messages);
 	}
-	/* eslint-enable @typescript-eslint/no-explicit-any */
+	warn(...messages: unknown[]): void {
+		Settings.LogStrategy.digest(this.namespace, "warn", new Date(), ...messages);
+	}
 }
 
 /**
@@ -102,16 +69,10 @@ class StrategyDelegateLogger implements Logger {
  * raising an error and potentially causing a whole application to fail to initialize just because of
  * a malformed namespace is simply overcome by checking logs for distinct namespace that is used instead.
  * Thus the implementation should behave defensive, not offensive.
- *
- * @export
- * @class LoggerFactoryImpl
- * @implements {ILoggerFactory}
  */
 export class DelegateLoggerFactory implements ILoggerFactory {
 	/**
 	 * The namespace used when no namespace was given when calling the factory to obtain a logger
-	 *
-	 * @memberof DelegateLoggerFactory
 	 */
 	public rootNamespace = "_root__";
 

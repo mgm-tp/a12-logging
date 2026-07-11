@@ -1,9 +1,0 @@
-{
-  "include": [
-    "lib/**/*"
-  ],
-  "reporter": [
-    "text-summary"
-  ],
-  "report-dir": "./target/c8"
-}

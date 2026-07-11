@@ -1,7 +1,7 @@
 {
-  "name": "@com.mgmtp.a12.utils/logging-root",
-  "a12ReleaseLine": "2025.06",
-  "version": "6.3.0-SNAPSHOT",
+  "name": "@com.mgmtp.a12.utils/utils-logging-parent",
+  "a12ReleaseLine": "2026.06",
+  "version": "7.0.1",
   "description": "logging root project",
   "author": "mgm technology partners",
   "license": "(EUPL-1.2 OR LicenseRef-commercial)",
@@ -16,15 +16,15 @@
     "verify:fix": "pnpm run \"/^(format:fix|lint:fix)$/\"",
     "format": "prettier \"**/src/**/*.{ts,tsx}\" --check --cache --cache-strategy metadata",
     "format:fix": "prettier \"**/src/**/*.{ts,tsx}\" --check -w",
-    "lint": "eslint . --cache",
     "lint:onlyErrors": "node --run lint -- --quiet",
     "lint:inspect": "pnpm dlx @eslint/config-inspector",
-    "lint:fix": "eslint . --fix",
+    "lint:fix": "node --run lint -- --fix",
+    "lint": "eslint --flag unstable_native_nodejs_ts_config . --cache",
     "spellcheck": "cspell ./documentation"
   },
   "engines": {
     "node": "^24",
-    "pnpm": "^11"
+    "pnpm": ">=10.6"
   },
   "devDependencies": {
     "@com.mgmtp.a12.devtools/eslint-config": "catalog:a12",
@@ -36,5 +36,5 @@
     "eslint-plugin-workspaces": "catalog:",
     "prettier": "catalog:"
   },
-  "packageManager": "pnpm@11.1.2"
+  "packageManager": "pnpm@10.33.2"
 }
