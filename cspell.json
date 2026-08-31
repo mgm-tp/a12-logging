@@ -28,9 +28,7 @@
 		"**/.editorconfig",
 		"**/.asciidoctorconfig",
 		"**/.gitignore",
-		"**/.dockerignore",
-		// contains asciidoc attributes
-		"**/convert.ts"
+		"**/.dockerignore"
 	],
 	"ignoreWords": ["cylce"], // old function name in migration instructions
 	"words": [

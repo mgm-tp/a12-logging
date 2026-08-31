@@ -1,25 +1,19 @@
 {
   "name": "@com.mgmtp.a12.utils/utils-logging-documentation",
-  "version": "7.0.1",
+  "version": "7.0.2",
   "description": "AsciiDoc documentation for @com.mgmtp.a12.utils/utils-logging",
   "author": "mgm technology partners",
   "license": "(EUPL-1.2 OR LicenseRef-commercial)",
   "type": "module",
   "scripts": {
     "clean": "git clean -fx .",
-    "build": "node --run createHtml",
-    "compile": "tsc",
-    "createHtml": "node convert.ts"
+    "build": "docu"
   },
   "files": [
     "src"
   ],
   "exports": null,
   "devDependencies": {
-    "@com.mgmtp.a12.devtools/tsconfig": "catalog:a12",
-    "asciidoctor": "catalog:",
-    "asciidoctor-highlight.js": "catalog:",
-    "highlight.js": "catalog:",
-    "typescript": "catalog:"
+    "@com.mgmtp.a12.devtools/docu": "catalog:a12"
   }
 }

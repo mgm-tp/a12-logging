@@ -1,7 +1,6 @@
 THIRD_PARTY_NOTICES
 
 Component: A12 Logging
-Generated: 2026-04-29 for mgm A12 Platform 2026.06
 
 The mgm A12 Platform is developed by mgm technology partners GmbH.
 
@@ -16,17 +15,13 @@ Component Overview
 
 The following third-party components are included in this distribution:
 
-
-- asciidoctor 3.0.4, licensed under MIT
-	Copyright (c) 2019 Dan Allen, Guillaume Grossetie, Anthonny Querouil and the Asciidoctor Project
-	Source: https://github.com/asciidoctor/asciidoctor.js
-- asciidoctor-highlight.js 0.4.0, licensed under MIT
-	Copyright 2018-2020 Jakub Jirutka <jakub@jirutka.cz>
-	Source: https://github.com/jirutka/asciidoctor-highlight.js/
 - @com.mgmtp.a12.devtools/codemod 2.2.2, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
-- @com.mgmtp.a12.devtools/eslint-config 3.1.2, licensed under EUPL v1.2
+- @com.mgmtp.a12.devtools/docu 0.1.0, licensed under EUPL v1.2
+	Copyright (C) 2012-2026 mgm technology partners GmbH
+	Source: https://github.com/mgm-tp
+- @com.mgmtp.a12.devtools/eslint-config 4.0.0, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
 - @com.mgmtp.a12.devtools/prettier-config 1.1.1, licensed under EUPL v1.2
@@ -35,10 +30,18 @@ The following third-party components are included in this distribution:
 - @com.mgmtp.a12.devtools/tsconfig 2.0.1, licensed under EUPL v1.2
 	Copyright (C) 2012-2026 mgm technology partners GmbH
 	Source: https://github.com/mgm-tp
-- cspell 9.7.0, licensed under MIT
+- @eslint/compat 2.1.0, licensed under Apache-2.0
+	Source: https://github.com/eslint/rewrite/tree/main/packages/compat
+- @microsoft/api-extractor 7.58.7, licensed under MIT
+	Copyright (c) Microsoft Corporation
+	Source: https://github.com/microsoft/rushstack/tree/main/apps/api-extractor
+- @types/node 26.1.1, licensed under MIT
+	Copyright Node.js contributors
+	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
+- cspell 10.0.1, licensed under MIT
 	Copyright (c) 2017 Jason Dent
 	Source: https://github.com/streetsidesoftware/cspell
-- eslint 9.39.4, licensed under MIT
+- eslint 10.7.0, licensed under MIT
 	Copyright OpenJS Foundation and other contributors, <www.openjsf.org>
 	Source: https://github.com/eslint/eslint
 - eslint-plugin-notice 1.1.0-rc1, licensed under MIT
@@ -47,13 +50,7 @@ The following third-party components are included in this distribution:
 - eslint-plugin-workspaces 0.12.1, licensed under MIT
 	Copyright (c) 2019 Joshua Jacobowitz
 	Source: https://github.com/joshuajaco/eslint-plugin-workspaces
-- highlight.js 11.11.1, licensed under BSD-3-Clause
-	Copyright (c) 2006, Ivan Sagalaev.
-	Source: https://github.com/highlightjs/highlight.js
-- @microsoft/api-extractor 7.57.7, licensed under MIT
-	Copyright (c) Microsoft Corporation. All rights reserved.
-	Source: https://github.com/microsoft/rushstack
-- prettier 3.8.1, licensed under MIT
+- prettier 3.9.5, licensed under MIT
 	Copyright © James Long and contributors
 	Source: https://github.com/prettier/prettier
 - ts-morph 27.0.2, licensed under MIT
@@ -62,9 +59,6 @@ The following third-party components are included in this distribution:
 - typescript 6.0.3, licensed under Apache-2.0
 	Copyright (c) Microsoft Corporation
 	Source: https://github.com/microsoft/TypeScript
-- @types/node 24.12.0, licensed under MIT
-	Copyright Node.js contributors
-	Source: https://github.com/DefinitelyTyped/DefinitelyTyped
 
 
 License Texts
@@ -85,3 +79,4 @@ respective licenses. For details, see the file LICENSE.
 owners.
 
 End of THIRD_PARTY_NOTICES
+

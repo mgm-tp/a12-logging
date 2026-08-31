@@ -5,22 +5,21 @@ packages:
 
 catalogs:
   a12:
-    "@com.mgmtp.a12.devtools/codemod": 2.2.2
-    "@com.mgmtp.a12.devtools/eslint-config": 3.1.2
-    "@com.mgmtp.a12.devtools/prettier-config": 1.1.1
-    "@com.mgmtp.a12.devtools/tsconfig": 2.0.1
+    "@com.mgmtp.a12.devtools/codemod": ^2.2.2
+    "@com.mgmtp.a12.devtools/docu": ^0.1.0
+    "@com.mgmtp.a12.devtools/eslint-config": ^4.0.0
+    "@com.mgmtp.a12.devtools/prettier-config": ^1.1.1
+    "@com.mgmtp.a12.devtools/tsconfig": ^2.0.1
   default:
-    "@microsoft/api-extractor": ^7.57.7
-    "@types/node": ^24.12.0
-    asciidoctor: ^3.0.4
-    asciidoctor-highlight.js: ^0.4.0
-    cspell: ^9.7.0
-    eslint: ^9.39.4
+    "@eslint/compat": ^2.1.0
+    "@microsoft/api-extractor": ^7.58.7
+    "@types/node": ^26.1.1
+    cspell: ^10.0.1
+    eslint: ^10.7.0
     eslint-plugin-notice: ^1.1.0-rc1
     eslint-plugin-workspaces: ^0.12.1
-    highlight.js: ^11.11.1
-    prettier: ^3.8.1
-    ts-morph: 27.0.2
+    prettier: ^3.9.5
+    ts-morph: ^27.0.2
     typescript: ^6.0.3
 
 # cleanup unused catalog entries during install
@@ -37,41 +36,43 @@ failIfNoMatch: true
 # do not check git status when publishing
 gitChecks: false
 
-ignoredBuiltDependencies:
-  - esbuild
-  - libxmljs2
+# do not allow any postinstall scripts
+allowBuilds:
+  esbuild: false
+  libxmljs2: false
 
 # CI sets this to warn by default
 loglevel: info
 
 # prevent pnpm >10 from self-upgrading,
 # since it doesn't use the global node_modules as target
-managePackageManagerVersions: false
+pmOnFail: ignore
 
 # enforce new packages to be at least 1 week old, except our own
 minimumReleaseAge: 10080
 minimumReleaseAgeExclude:
   - '@com.mgmtp.a12.*/*'
-
-overrides:
-  "diff@>=6.0.0": ">=8.0.3" # latest mocha (11.7.5) still depends on diff ^7.0.0
-  lodash: ">=4.17.24"
-  serialize-javascript: ">7.0.2" # latest mocha (11.7.5) depends on serialize-javascript ^6.0.2
-
-packageManagerStrict: true
+  # security patch deliberately pinned ahead of the age gate
+  # (GHSA-rgw5-rvv9-x895). Can be dropped once the patched
+  # versions age out on 2026-08-06.
+  - brace-expansion
 
 peerDependencyRules:
   allowedVersions:
-    "asciidoctor-highlight.js@0.4>@asciidoctor/core": "3"
+    "eslint-plugin-import>eslint": "10"
+    "eslint-plugin-react>eslint": "10"
 
 # ensure latest deps are installed when updating for audit
 resolutionMode: highest
 
-# ensure dependency build scripts (e.g. postinstall) are either ignored or approved
-strictDepBuilds: true
+# (for now), only trusted authors can change the lockfile
+trustLockfile: true
 
 # do not install packages where trust level decreased
 trustPolicy: no-downgrade
+
+# 90d - only police recent publishes; older provenance gaps predate npm attestations
+trustPolicyIgnoreAfter: 129600
 
 # before "pnpm run" calls, checks if node_modules are up-to-date
 # (e.g. after rebasing / checking out a branch and forgetting "pnpm install")
