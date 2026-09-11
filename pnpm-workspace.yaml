@@ -5,32 +5,30 @@ packages:
 
 catalogs:
   a12:
-    "@com.mgmtp.a12.devtools/codemod": 2.1.0
-    "@com.mgmtp.a12.devtools/eslint-config": 3.1.0
-    "@com.mgmtp.a12.devtools/prettier-config": 1.1.0
-    "@com.mgmtp.a12.devtools/tsconfig": 1.1.0
+    "@com.mgmtp.a12.devtools/codemod": ^2.1.0
+    "@com.mgmtp.a12.devtools/docu": ^0.1.0
+    "@com.mgmtp.a12.devtools/eslint-config": ^3.1.0
+    "@com.mgmtp.a12.devtools/prettier-config": ^1.1.0
+    "@com.mgmtp.a12.devtools/tsconfig": ^1.1.0
   default:
-    "@types/chai": ^5.2.1
+    "@types/chai": ^5.2.3
     "@types/mocha": ^10.0.10
-    "@types/node": ^24.11.0
-    "@types/sinon": ^17.0.3
-    asciidoctor: ^3.0.4
-    asciidoctor-highlight.js: ^0.4.0
-    c8: ^10.1.3
-    chai: ^5.2.0
-    cspell: 9.6.2
-    eslint: ^9.39.3
+    "@types/node": ^26.1.1
+    "@types/sinon": ^22.0.0
+    c8: ^12.0.0
+    chai: ^6.2.2
+    cspell: ^10.0.1
+    eslint: ^9.39.5
     eslint-plugin-notice: ^1.0.0
-    eslint-plugin-workspaces: ^0.11.1
-    highlight.js: ^11.11.1
+    eslint-plugin-workspaces: ^0.12.1
     mocha: ^11.7.5
     mocha-multi-reporters: ^1.5.1
     mochawesome: ^7.1.4
-    prettier: ^3.8.1
-    rimraf: ^6.1.2
+    prettier: ^3.9.5
+    rimraf: ^6.1.3
     sinon: ^20.0.0
     source-map-support: ^0.5.21
-    ts-morph: 27.0.2
+    ts-morph: ^27.0.2
     typescript: ^5.9.3
 
 # cleanup unused catalog entries during install
@@ -64,20 +62,26 @@ pmOnFail: ignore
 minimumReleaseAge: 10080
 minimumReleaseAgeExclude:
   - '@com.mgmtp.a12.*/*'
+  # security patch deliberately pinned ahead of the age gate
+  # (GHSA-rgw5-rvv9-x895). Can be dropped once the patched
+  # versions age out on 2026-08-06.
+  - brace-expansion
 
 overrides:
   "diff@>=6.0.0": ">=8.0.3" # latest mocha (11.7.5) still depends on diff ^7.0.0
   serialize-javascript: ">7.0.2" # latest mocha (11.7.5) depends on serialize-javascript ^6.0.2
 
-peerDependencyRules:
-  allowedVersions:
-    "asciidoctor-highlight.js@0.4>@asciidoctor/core": "3"
-
 # ensure latest deps are installed when updating for audit
 resolutionMode: highest
 
+# (for now), only trusted authors can change the lockfile
+trustLockfile: true
+
 # do not install packages where trust level decreased
 trustPolicy: no-downgrade
+
+# 90d - only police recent publishes; older provenance gaps predate npm attestations
+trustPolicyIgnoreAfter: 129600
 
 # before "pnpm run" calls, checks if node_modules are up-to-date
 # (e.g. after rebasing / checking out a branch and forgetting "pnpm install")

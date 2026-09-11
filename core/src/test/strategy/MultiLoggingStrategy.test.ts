@@ -8,7 +8,7 @@
  * This source file is part of the mgm A12 Platform and available under
  * a choice of two different licenses:
  *
- * 1. Open-Source License – EUPL v1.2
+ * 1. Open-Source License - EUPL v1.2
  *    You may redistribute and/or modify this file under the terms of the
  *    European Union Public License, version 1.2 - see https://eupl.eu/.
  *
@@ -23,25 +23,41 @@
  *
  * Warranty Disclaimer (applies to either option)
  * ----------------------------------------------
- * THIS SOFTWARE IS PROVIDED “AS IS” AND WITHOUT WARRANTY OF ANY KIND,
+ * THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
  * WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
  * OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
  * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
  * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
  */
 
-// Asciidoctor types are either missing or wrong for ESM usage
+import { expect } from "chai";
+import { spy } from "sinon";
 
-declare module "asciidoctor" {
-	import type { Asciidoctor } from "asciidoctor/types/index.js";
+import { MultiLoggingStrategy } from "../../index.js";
+import { LogLevel } from "../../lib/api.js";
 
-	/** Creates a new asciidoctor instance */
-	export default function factory(): Asciidoctor;
-}
+/* eslint-disable @typescript-eslint/no-unused-expressions */
+describe("MultiLoggingStrategy", () => {
+	it(`spreads digest call to given strategies`, () => {
+		const firstStrategy = {
+			digest: spy()
+		};
+		const secondStrategy = {
+			digest: spy()
+		};
 
-declare module "asciidoctor-highlight.js" {
-	import type { Asciidoctor } from "asciidoctor/types/index.js";
+		const strategy = new MultiLoggingStrategy(firstStrategy, secondStrategy);
 
-	/** Registers the highlight.js extension with the given registry */
-	export function register(registry: Asciidoctor["Extensions"]): Asciidoctor["Extensions"];
-}
+		const namespace = "ns";
+		const logLevel = LogLevel.WARN;
+		const message = "Hello World";
+		const message2 = "and the outer space";
+		const date = new Date();
+		strategy.digest(namespace, logLevel, date, message, message2);
+
+		expect(firstStrategy.digest.calledWithExactly(namespace, logLevel, date, message, message2)).to
+			.be.true;
+		expect(secondStrategy.digest.calledWithExactly(namespace, logLevel, date, message, message2)).to
+			.be.true;
+	});
+});
