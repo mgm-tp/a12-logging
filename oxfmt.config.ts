@@ -29,43 +29,46 @@
  * NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
  * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
  */
+import { defineConfig } from "oxfmt";
 
+export default defineConfig({
+	useTabs: true,
+	tabWidth: 2,
+	trailingComma: "none",
+	arrowParens: "avoid",
+	printWidth: 100,
+	endOfLine: "lf",
+	insertFinalNewline: true,
+	sortPackageJson: false,
 
-import { unlink } from "node:fs/promises";
-import { join } from "node:path";
-
-/**
- * @typedef {Object} Context
- * @property {(msg: string) => void} log
- */
-
-/**
- * see https://pnpm.io/pnpmfile
- *
- * Switching branches might introduce new lint errors (e.g. due to new deprecations).
- * If eslint already ran, the cache files are not invalidated -> new errors are not visible.
- *
- * To fix this, we just remove the cache files every time the lockfile is resolved.
- */
-export const hooks = {
 	/**
-	 * @param {any} lockfile
-	 * @param {Context} context
+	 * The `ancestors` group has to match `../../**`: oxfmt's globstar crosses `..`, so a custom
+	 * `../**` group would match every parent import instead of only the direct-parent tier.
 	 */
-	async afterAllResolved(lockfile, context) {
-		context.log("Removing .eslintcache files...");
-		await Promise.allSettled(
-			Object.keys(lockfile.importers ?? {}).map(importer => unlink(join(importer, ".eslintcache")))
-		);
+	sortImports: {
+		groups: ["builtin", "external", "internal", "ancestors", "parent", "sibling", "index"],
+		customGroups: [{ groupName: "ancestors", elementNamePattern: ["../../**"] }],
+		newlinesBetween: true,
+		internalPattern: ["@com.mgmtp.a12"]
+	},
 
-		// There is a pnpm setting for this, but it does not apply for our registry
-		// see https://github.com/pnpm/pnpm/pull/11509
-		for (const key in lockfile.packages) {
-			if (lockfile.packages[key].resolution?.tarball) {
-				delete lockfile.packages[key].resolution.tarball;
-			}
-		}
-
-		return lockfile;
-	}
-};
+	/**
+	 * gitignore semantics: a bare name matches at any depth, a pattern with a slash is anchored.
+	 * `testData` holds codemod fixtures whose imports must keep the exact order the test expects,
+	 * and `*.api.md` is generated (and the repo's only CRLF file).
+	 */
+	ignorePatterns: [
+		"*.api.md",
+		"THIRD_PARTY_NOTICES",
+		"licenses",
+		"benchmark",
+		"build",
+		"dist",
+		"lib",
+		"doc",
+		"resources",
+		"target",
+		"testData",
+		"worktrees"
+	]
+});

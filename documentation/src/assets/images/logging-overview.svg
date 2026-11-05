@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--
+  Logging — introduction overview diagram (container level, hand-authored SVG).
+  Target location on publication: logging/documentation/src/assets/images/logging-overview.svg
+  Embedded from the introduction as image::assets/images/logging-overview.svg[…]
+
+  Logging has no process of its own, so the boundary is the process that declares the package.
+  The internal edges are drawn deliberately: the introduction defines the three parts by the path
+  a record takes (logger -> the strategy configured in Settings -> wherever the project sends it),
+  which is the pipeline exception in the diagram conventions. Nothing else about call flow is shown.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 450" width="1060" height="450" role="img"
+	aria-labelledby="t d" font-family="'Segoe UI', Inter, system-ui, sans-serif">
+	<title id="t">Logging overview</title>
+	<desc id="d">Logging is one library with no process of its own; it runs inside the process that declares it, and it is
+		not a service. Its parts are LoggerFactory, which hands out one cached logger per namespace; Settings, the registry
+		holding the active logging strategy and the global log level, which defaults to warn; and LoggingStrategy, the
+		interface every record ends at and the library's only extension point. A record produced by application or library
+		code carries a namespace, a level, a time and the message arguments; the logger passes it to the strategy that
+		Settings currently holds, and that strategy decides what becomes of it. Four strategies ship with the library: one
+		writing to a console, one writing to a console regardless of the configured level, one forwarding to another
+		strategy only from a given level upwards, and one fanning a record out to several strategies. The project's own code
+		supplies a strategy of its own wherever the destination is not a console, for example a backend or a file. Out of
+		the box the configured strategy discards every record, so nothing is written until an application installs one. The
+		library declares no dependencies and no peer dependencies, so no third-party or A12 library runs beside it.</desc>
+
+	<defs>
+		<marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+			<path d="M0,1 L9,5 L0,9 z" fill="#64748b" />
+		</marker>
+		<style>
+			.zone {
+				font-size: 11px;
+				font-weight: 600;
+				letter-spacing: .09em;
+				fill: #94a3b8
+			}
+
+			.card {
+				fill: #f8fafc;
+				stroke: #cbd5e1;
+				stroke-width: 1
+			}
+
+			.block {
+				fill: #ffffff;
+				stroke: #cbd5e1;
+				stroke-width: 1
+			}
+
+			.own {
+				fill: #fffdf5;
+				stroke: #d6b877;
+				stroke-width: 1;
+				stroke-dasharray: 5 3
+			}
+
+			.name {
+				font-size: 14px;
+				fill: #0f172a
+			}
+
+			.lead {
+				font-size: 15px;
+				font-weight: 600;
+				fill: #0f172a
+			}
+
+			.sub {
+				font-size: 12px;
+				fill: #64748b
+			}
+
+			.cap {
+				font-size: 11px;
+				fill: #64748b;
+				font-style: italic
+			}
+
+			.band {
+				font-size: 11px;
+				font-weight: 600;
+				letter-spacing: .06em;
+				fill: #94a3b8
+			}
+
+			.edge {
+				stroke: #64748b;
+				stroke-width: 1.4;
+				fill: none;
+				marker-end: url(#arw)
+			}
+		</style>
+	</defs>
+
+	<!-- what enters -->
+	<text class="zone" x="20" y="176">WORKS ON</text>
+	<g class="card">
+		<rect x="20" y="190" width="214" height="72" rx="8" />
+	</g>
+	<text class="name" x="38" y="214">Log Records</text>
+	<text class="cap" x="38" y="232">a namespace, a level, the time, and</text>
+	<text class="cap" x="38" y="247">the message arguments</text>
+	<path class="edge" d="M234 226 H 256" />
+
+	<!-- the process -->
+	<rect x="258" y="56" width="544" height="340" rx="14" fill="#fcfdfe" stroke="#94a3b8" stroke-width="1.5" />
+	<text class="lead" x="282" y="88">Any process that declares the package</text>
+	<text class="sub" x="282" y="108">the boundary is one process: the package is a library in it, not a service</text>
+
+	<text class="band" x="282" y="138">LOGGING</text>
+	<g class="block">
+		<rect x="282" y="146" width="228" height="62" rx="8" />
+	</g>
+	<text class="name" x="300" y="170">LoggerFactory</text>
+	<text class="cap" x="300" y="188">one cached logger per namespace</text>
+
+	<g class="block">
+		<rect x="550" y="146" width="228" height="62" rx="8" />
+	</g>
+	<text class="name" x="568" y="170">Settings</text>
+	<text class="cap" x="568" y="188">the active strategy and the</text>
+	<text class="cap" x="568" y="202">global level, warn by default</text>
+
+	<g class="block">
+		<rect x="282" y="234" width="496" height="68" rx="8" />
+	</g>
+	<text class="name" x="300" y="258">LoggingStrategy</text>
+	<text class="cap" x="300" y="276">where every record ends; the only extension point</text>
+	<text class="cap" x="300" y="291">four shipped: console, console regardless of level, from a level upwards,
+		fan-out</text>
+
+	<path class="edge" d="M396 208 V 232" />
+	<path class="edge" d="M664 208 V 232" />
+
+	<g class="own">
+		<rect x="282" y="314" width="496" height="44" rx="8" />
+	</g>
+	<text class="name" x="300" y="334">Your project code</text>
+	<text class="cap" x="300" y="351">a strategy of its own wherever the destination is not a console: a backend, a
+		file</text>
+
+	<!-- what comes back -->
+	<text class="zone" x="832" y="176">PRODUCES</text>
+	<g class="card">
+		<rect x="832" y="190" width="208" height="72" rx="8" />
+	</g>
+	<text class="name" x="850" y="214">Whatever the strategy does</text>
+	<text class="cap" x="850" y="232">nothing at all until an application</text>
+	<text class="cap" x="850" y="247">installs one; the default discards</text>
+	<path class="edge" d="M802 226 H 830" />
+
+	<text class="cap" x="282" y="382">The record's path is shown because the parts are defined by it; no other call flow
+		is.</text>
+
+	<!-- legend -->
+	<g class="block">
+		<rect x="258" y="422" width="14" height="14" rx="3" />
+	</g>
+	<text class="cap" x="280" y="433">Logging</text>
+	<g class="own">
+		<rect x="356" y="422" width="14" height="14" rx="3" />
+	</g>
+	<text class="cap" x="378" y="433">the project's own code</text>
+	<text class="cap" x="536" y="433">No A12 or third-party library runs beside it: the package declares no
+		dependencies.</text>
+</svg>

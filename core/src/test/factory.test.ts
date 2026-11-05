@@ -33,8 +33,8 @@
 import { notStrictEqual, ok, strictEqual } from "node:assert/strict";
 import { beforeEach, describe, it, mock } from "node:test";
 
-import type { LoggingStrategy } from "../Logger.js";
 import { LOG_LEVELS, LoggerFactory, Settings } from "../index.js";
+import type { LoggingStrategy } from "../Logger.js";
 
 const digestSpy = mock.fn();
 const strategy: LoggingStrategy = {
@@ -80,7 +80,7 @@ describe("LoggerFactory", () => {
 					LoggerFactory.getLogger(namespace).error(msg);
 					break;
 				default:
-					throw new Error(`untested log level ${level}`);
+					throw new Error(`untested log level ${String(level)}`);
 			}
 
 			strictEqual(digestSpy.mock.calls[0]?.arguments?.[0], namespace, `Level ${level} - namespace`);
@@ -93,7 +93,6 @@ describe("LoggerFactory", () => {
 		const n = "";
 		const logger = LoggerFactory.getLogger(n);
 
-		ok(logger !== null);
 		digestSpy.mock.resetCalls();
 
 		logger.trace("x");

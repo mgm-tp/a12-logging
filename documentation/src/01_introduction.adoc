@@ -1,0 +1,122 @@
+////
+SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+
+Copyright (c) 2012-2026 mgm technology partners GmbH
+
+Dual License
+------------
+This source file is part of the mgm A12 Platform and available under
+a choice of two different licenses:
+
+1. Open-Source License - EUPL v1.2
+   You may redistribute and/or modify this file under the terms of the
+   European Union Public License, version 1.2 - see https://eupl.eu/.
+
+2. Commercial License
+   Alternatively, you may obtain a commercial license from
+   mgm technology partners GmbH, that permits use of this software
+   under different terms (including support and maintenance services).
+
+   Please contact a12-license@mgm-tp.com for more information.
+
+You must select and comply with exactly one of the above license options.
+
+Warranty Disclaimer (applies to either option)
+----------------------------------------------
+THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
+WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
+LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
+////
+
+[#logging_introduction]
+= Introduction
+
+[#logging_introduction_functionality]
+== Functionality
+
+Logging is the way A12 libraries and application code emit log records, and the one place an application decides what happens to them.
+
+Code asks `LoggerFactory` for a logger under a namespace and calls `trace`, `log`, `info`, `warn`, or `error` on it.
+The logger writes nothing itself.
+It hands the record, with its namespace, level, time, and message arguments, to the logging strategy that is currently configured, and the strategy decides what becomes of it.
+The effect of that indirection is that a library logs without knowing where its records go, and that an application chooses once, centrally, for everything it has loaded.
+
+What a project gets as shipped is the factory with its per-namespace loggers, the five levels, and four logging strategies:
+one that writes to a console, one that writes to a console regardless of the configured level, one that passes records on to another strategy only from a given level upwards, and one that fans a record out to several strategies.
+That is the complete set, and they are meant to be combined.
+Configurable are the active strategy, the global log level, and per-strategy namespace filters and levels.
+Anything beyond a console is a `LoggingStrategy` the project implements: sending records to a backend, writing them to a file, buffering them.
+The interface has a single method, and a custom strategy is installed the same way a shipped one is.
+
+Logging does nothing with a record on its own.
+It has no destination of its own, and out of the box the configured strategy discards everything, so code that logs stays silent until an application installs a strategy.
+It does not collect, transport, buffer, or store records, and it does not format them into a log line;
+a project that needs any of that supplies it in its strategy.
+It does not localize messages either; localized text is a user-interface concern and belongs to Localization.
+
+[#logging_introduction_architecture]
+== Architecture
+
+Logging is one npm package of plain TypeScript with no process of its own.
+It runs inside whatever process declares it, and it declares no dependencies and no peer dependencies, so nothing else has to be present for it to work.
+
+.Logging Overview
+image::assets/images/logging-overview.svg[alt="The Logging library inside the process that declares it: the logger factory, the settings registry, and the logging strategy the project supplies or picks from the shipped ones"]
+
+Its parts define each other by the path a record takes:
+
+* *`LoggerFactory`*: hands out a `Logger` for a namespace and caches it, so the same namespace always yields the same logger.
+  An empty namespace is replaced by a root namespace rather than raising an error, because a malformed namespace must not be able to stop an application from starting.
+* *`Settings`*: the registry holding the active `LoggingStrategy` and the global log level, each with its default reachable and resettable, plus `isActive`, which lets calling code skip assembling an expensive message that would be dropped anyway.
+* *`LoggingStrategy`*: the interface every record ends at, and the component's only extension point.
+  Its implementations are the four shipped ones and whatever the project adds.
+
+On the default path a record goes nowhere:
+the default strategy discards it, and the default log level is `warn`.
+Installing a strategy is therefore an explicit step, and nothing a library logs reaches a console the application did not ask for.
+Where a shipped console strategy is used, the console it writes to is the one passed into it, so the package is not bound to a browser or to a server runtime.
+
+The package is imported from its root only;
+it ships its compiled modules together with its sources and declaration maps, which keeps debugging into it practical.
+
+[#logging_introduction_artifacts]
+== Artifacts
+
+The entry point a project declares in its build, not the full set of published modules (npm scope `@com.mgmtp.a12.utils`):
+
+[cols="2,3"]
+|===
+| Artifact | Purpose
+
+| `utils-logging` (npm)
+| The logger factory, the settings registry, the `LoggingStrategy` interface, and the four shipped strategies. Import from the package root only.
+|===
+
+The package declares no dependencies and no peer dependencies:
+a consuming application provides nothing for it.
+
+[#logging_introduction_technologies]
+== Technologies
+
+* TypeScript, delivered as ECMAScript modules with type declarations, declaration maps, source maps, and the sources.
+* No runtime dependencies, so the package adds nothing but itself to an application's bundle.
+* No platform binding: a console strategy writes to the `Console` it is given, and the interfaces assume neither a browser nor a server runtime.
+
+[#logging_introduction_terminology]
+== Terminology
+
+[cols="1,3"]
+|===
+| Term | Meaning
+
+| Namespace
+| The string a logger is obtained for and that travels with every record it produces. Strategies filter on it, and by convention it is segmented, as in `my.cool.namespace`.
+
+| Log Level
+| One of `trace`, `log`, `info`, `warn`, and `error`, ordered from most to least detailed. The global level is configured in `Settings` and defaults to `warn`.
+
+| Logging Strategy
+| The interface that receives every record (namespace, level, time, messages) and decides what happens to it. There is exactly one active strategy, and it may delegate to others.
+|===

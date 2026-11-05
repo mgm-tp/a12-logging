@@ -1,7 +1,7 @@
 {
   "name": "@com.mgmtp.a12.utils/utils-logging-parent",
   "a12ReleaseLine": "2026.06",
-  "version": "7.0.2",
+  "version": "7.1.0",
   "description": "logging root project",
   "author": "mgm technology partners",
   "license": "(EUPL-1.2 OR LicenseRef-commercial)",
@@ -14,29 +14,25 @@
     "test": "pnpm run -r test",
     "verify": "pnpm run \"/^(format|lint|spellcheck)$/\"",
     "verify:fix": "pnpm run \"/^(format:fix|lint:fix)$/\"",
-    "format": "prettier \"**/src/**/*.{ts,tsx}\" --check --cache --cache-strategy metadata",
-    "format:fix": "prettier \"**/src/**/*.{ts,tsx}\" --check -w",
-    "lint:root": "eslint --flag unstable_native_nodejs_ts_config -c eslint.root.config.ts . --cache",
-    "lint": "pnpm run -r --sequential lint && node --run lint:root",
-    "lint:fix": "pnpm run -r --sequential lint:fix && node --run lint:root -- --fix",
-    "lint:onlyErrors": "pnpm run -r --sequential lint:onlyErrors && node --run lint:root -- --quiet",
-    "lint:inspect": "pnpm dlx @eslint/config-inspector",
+    "format": "oxfmt --check \"**/src/**/*.{ts,tsx}\"",
+    "format:fix": "oxfmt --write \"**/src/**/*.{ts,tsx}\"",
+    "lint": "oxlint .",
+    "lint:fix": "oxlint --fix .",
+    "lint:onlyErrors": "oxlint --quiet .",
     "spellcheck": "cspell ./documentation"
   },
   "engines": {
     "node": "^24",
-    "pnpm": "^11"
+    "pnpm": "^12"
   },
   "devDependencies": {
-    "@com.mgmtp.a12.devtools/eslint-config": "catalog:a12",
-    "@com.mgmtp.a12.devtools/prettier-config": "catalog:a12",
-    "@eslint/compat": "catalog:",
+    "@tony.ganchev/eslint-plugin-header": "catalog:",
     "@types/node": "catalog:",
     "cspell": "catalog:",
-    "eslint": "catalog:",
-    "eslint-plugin-notice": "catalog:",
     "eslint-plugin-workspaces": "catalog:",
-    "prettier": "catalog:"
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "oxlint-tsgolint": "catalog:"
   },
-  "packageManager": "pnpm@11.17.0"
+  "packageManager": "pnpm@12.3.4"
 }

@@ -38,7 +38,7 @@ import { logLevelToStringRecipe } from "../recipes/logLevelToString.js";
 import { testRecipe } from "./testReceipe.js";
 
 describe("codemod.recipes.logLevelToString", () => {
-	describe("Converts LogLevel enum to string literals", () => {
-		testRecipe(logLevelToStringRecipe, join("logLevelToString", "tsconfig.json"));
+	describe("Converts LogLevel enum to string literals", async () => {
+		await testRecipe(logLevelToStringRecipe, join("logLevelToString", "tsconfig.json"));
 	});
 });

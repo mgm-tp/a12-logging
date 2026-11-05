@@ -30,8 +30,8 @@
  * LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
  */
 
-import { describe, it, mock } from "node:test";
 import { deepStrictEqual } from "node:assert/strict";
+import { describe, it, mock } from "node:test";
 
 import type { LogLevel } from "../../Logger.js";
 import { MultiLoggingStrategy } from "../../strategy/MultiLoggingStrategy.js";

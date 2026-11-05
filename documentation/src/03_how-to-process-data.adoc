@@ -1,0 +1,139 @@
+////
+SPDX-License-Identifier: EUPL-1.2 OR LicenseRef-commercial
+
+Copyright (c) 2012-2026 mgm technology partners GmbH
+
+Dual License
+------------
+This source file is part of the mgm A12 Platform and available under
+a choice of two different licenses:
+
+1. Open-Source License - EUPL v1.2
+   You may redistribute and/or modify this file under the terms of the
+   European Union Public License, version 1.2 - see https://eupl.eu/.
+
+2. Commercial License
+   Alternatively, you may obtain a commercial license from
+   mgm technology partners GmbH, that permits use of this software
+   under different terms (including support and maintenance services).
+
+   Please contact a12-license@mgm-tp.com for more information.
+
+You must select and comply with exactly one of the above license options.
+
+Warranty Disclaimer (applies to either option)
+----------------------------------------------
+THIS SOFTWARE IS PROVIDED "AS IS" AND WITHOUT WARRANTY OF ANY KIND,
+WHETHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NON-INFRINGEMENT, EXCEPT WHERE SUCH DISCLAIMERS ARE HELD TO BE
+LEGALLY INVALID. SEE THE RESPECTIVE LICENSE TEXT FOR DETAILS.
+////
+
+= How to Process Data
+
+By default the library employs the `lib/strategy/DiscardStrategy.d.ts` which just discards any log.
+
+== Examples
+
+=== Minimal
+
+[source,js]
+----
+// Assuming your namespaces are separated by DOT
+import { Settings, ConsoleLoggingStrategy } from "@com.mgmtp.a12.utils/utils-logging";
+Settings.LogStrategy = new ConsoleLoggingStrategy(console, undefined, {
+    filterNamespace: (nameSpace: string) => nameSpace.indexOf(".internal.") === -1;
+});
+// Done!
+----
+
+=== Advanced
+
+[source,js]
+----
+import { Settings, ConsoleLoggingStrategy } from "@com.mgmtp.a12.utils/utils-logging";
+import type { LogLevel } from "@com.mgmtp.a12.utils/utils-logging";
+const generalLogger = new ConsoleLoggingStrategy(console, undefined, {
+    filterNamespace: (nameSpace: string) => nameSpace.indexOf(".internal.") === -1;
+});
+Settings.LogStrategy = {
+    digest(namespace: string, level: LogLevel, date: Date, ...messages: unknown[]): void {
+        // Implement any desired behavior here
+        switch(namespace)
+        {
+            // ....
+            case "my.namespace":
+            // Do something special, send to backend, etc.
+            break;
+            // ....
+            default: generalLogger.digest(namespace, level, date, ...messages);
+            break;
+        }
+    }
+}
+// Done!
+----
+
+=== Namespace Specific Configuration
+
+[source,js]
+----
+import { Settings, ConsoleLoggingStrategy, MultiLoggingStrategy } from "@com.mgmtp.a12.utils/utils-logging";
+import type { LogLevel, LoggingStrategy } from "@com.mgmtp.a12.utils/utils-logging";
+
+// Config could be stored anywhere
+const config = {
+    "my.cool.namespace": "info",
+    "my.other.cool.namespace": "trace"
+};
+const strategies: LoggingStrategy[] = Object.keys(config).reduce(
+    (a, configKey) => {
+        // For each custom logLevel namespace, add a console
+        // logger which has a local logLevel
+        a.push(new ConsoleLoggingStrategy(console, config[configKey], {
+            filterNamespace: ns => ns !== configKey
+        }));
+        return a;
+    },
+    []
+);
+
+Settings.LogStrategy = new MultiLoggingStrategy(
+    ...strategies,
+    // Add default strategy and filter out all specific namespaces
+    new ConsoleLoggingStrategy(console, undefined, {
+        filterNamespace: ns => config.hasOwnProperty(ns)
+    })
+);
+// Done!
+----
+
+=== Determine Whether the Current Settings Are in the Default State
+
+[source,js]
+----
+import { Settings, ConsoleLoggingStrategy } from "@com.mgmtp.a12.utils/utils-logging"
+const isDefaultStrategy = Settings.DefaultStrategy === Settings.LogStrategy;
+const isDefaultLogLevel = Settings.DefaultLogLevel === Settings.LogLevel;
+// Done!
+----
+
+=== Determine if a Specific logLevel Is Currently Active
+
+[source,js]
+----
+import { Settings } from "@com.mgmtp.a12.utils/utils-logging";
+const isInfoActive = Settings.isActive("info");
+// Done!
+----
+
+Out of the box this library is shipping with four distinct logger factories:
+
+* `ConsoleLoggingStrategy` which delegates to console if a log message meets or exceeds a certain local severity or - by default - the globally configured logLevel
+* `BaseConsoleLoggingStrategy` which delegates to console anyways
+* `MinLogLevelLoggingStrategy` which delegates to another logging strategy if a log message meets or exceeds a certain local severity or - by default - the global configured logLevel
+* `MultiLoggingStrategy` which delegates to multiple instances of logging strategy
+
+With those implementations you can start right away with console.
+As a more advanced use case you might want to consider to defer processing of log data to a remote location. For this you can simply write a logging strategy which takes care of serializing data and handling remote communication.
