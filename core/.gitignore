@@ -2,7 +2,7 @@
 /api.*
 /index.*
 LINT-com.mgmtp.a12-logging.xml
-test/
+/test/
 LICENSE
 NOTICE
 THIRD_PARTY_NOTICES

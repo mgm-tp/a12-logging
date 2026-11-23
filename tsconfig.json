@@ -1,5 +1,5 @@
 {
-	"include": [".pnpmfile.mjs", "eslint.config.js", "prettier.config.ts", "scripts/*.ts"],
+	"include": [".pnpmfile.mjs", "oxfmt.config.ts", "oxlint.config.ts", "scripts/*.ts"],
 	"compilerOptions": {
 		"types": ["node"],
 		"allowJs": true,

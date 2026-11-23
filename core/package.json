@@ -1,6 +1,6 @@
 {
   "name": "@com.mgmtp.a12.utils/utils-logging",
-  "version": "6.2.1",
+  "version": "6.2.2",
   "description": "Flexible JavaScript logging solution",
   "type": "module",
   "sideEffects": false,
@@ -17,7 +17,7 @@
     "licenses"
   ],
   "scripts": {
-    "clean": "rimraf --glob ./lib ./target ./test api.* index.*",
+    "clean": "git clean -fx -e build .",
     "test": "c8 mocha",
     "build": "tsc"
   },
@@ -34,7 +34,6 @@
     "mocha-multi-reporters": "catalog:",
     "mocha": "catalog:",
     "mochawesome": "catalog:",
-    "rimraf": "catalog:",
     "sinon": "catalog:",
     "source-map-support": "catalog:",
     "typescript": "catalog:"
